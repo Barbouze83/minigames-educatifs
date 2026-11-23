@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Volumia — le défi des volumes</title>
+<meta name="description" content="Mini-jeu pour s'entraîner au calcul des volumes : sphère, cylindre, pyramide et cône. Niveau 4e.">
+<meta name="theme-color" content="#171a3a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧊</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="stars-bg" aria-hidden="true"></div>
+
+<main id="app">
+
+  <!-- ============ ACCUEIL ============ -->
+  <section id="screen-home" class="screen">
+    <header class="hero">
+      <p class="hero-kicker">Mathématiques · 4<sup>e</sup></p>
+      <h1 class="hero-title">Volum<span>ia</span></h1>
+      <p class="hero-sub">Le défi des volumes : sphère, cylindre, pyramide et cône.</p>
+    </header>
+
+    <div class="card">
+      <h2 class="card-title">1. Choisis ton solide</h2>
+      <div class="choice-grid" id="solid-choice" role="radiogroup" aria-label="Choix du solide">
+        <button class="choice" role="radio" data-solid="sphere" aria-checked="false">
+          <span class="choice-ico">🔵</span><span class="choice-name">Sphère</span>
+          <span class="choice-formula">V = <sup>4</sup>⁄<sub>3</sub> × π × r³</span>
+        </button>
+        <button class="choice" role="radio" data-solid="cylinder" aria-checked="false">
+          <span class="choice-ico">🥫</span><span class="choice-name">Cylindre</span>
+          <span class="choice-formula">V = π × r² × h</span>
+        </button>
+        <button class="choice" role="radio" data-solid="cone" aria-checked="false">
+          <span class="choice-ico">🍦</span><span class="choice-name">Cône</span>
+          <span class="choice-formula">V = (π × r² × h) ÷ 3</span>
+        </button>
+        <button class="choice" role="radio" data-solid="pyramid" aria-checked="false">
+          <span class="choice-ico">🔺</span><span class="choice-name">Pyramide</span>
+          <span class="choice-formula">base carrée ou rectangle</span>
+        </button>
+        <button class="choice choice-last" role="radio" data-solid="pyramidTri" aria-checked="false">
+          <span class="choice-ico">📐</span><span class="choice-name">Pyramide</span>
+          <span class="choice-formula">base triangulaire</span>
+        </button>
+        <button class="choice choice-mix is-selected" role="radio" data-solid="mix" aria-checked="true">
+          <span class="choice-ico">🎲</span><span class="choice-name">Mélange</span>
+          <span class="choice-formula">Un peu de tout&nbsp;!</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">2. Choisis ta difficulté</h2>
+      <div class="choice-row" id="level-choice" role="radiogroup" aria-label="Choix de la difficulté">
+        <button class="pill is-selected" role="radio" data-level="1" aria-checked="true">
+          <strong>Découverte</strong><small>formules rappelées</small>
+        </button>
+        <button class="pill" role="radio" data-level="2" aria-checked="false">
+          <strong>Entraînement</strong><small>diamètres, grands nombres</small>
+        </button>
+        <button class="pill" role="radio" data-level="3" aria-checked="false">
+          <strong>Champion</strong><small>problèmes inversés, litres</small>
+        </button>
+      </div>
+      <p class="goal-info">🎯 Objectif de la partie : <strong>60 pts</strong> 🥉 · <strong>85 pts</strong> 🥈 · <strong>110 pts</strong> 🥇</p>
+    </div>
+
+    <div class="home-actions">
+      <button id="btn-play" class="btn btn-primary btn-big">▶ Jouer (10 questions)</button>
+      <button id="btn-memo-home" class="btn btn-ghost">📘 Aide-mémoire</button>
+    </div>
+
+    <div class="card rank-card">
+      <h2 class="card-title">Ta progression</h2>
+      <div class="rank-head">
+        <span id="rank-ico" class="rank-ico">🌱</span>
+        <div class="rank-info">
+          <strong id="rank-name">Apprentie</strong>
+          <span id="rank-next" class="rank-next">Encore 200 pts pour devenir Exploratrice</span>
+        </div>
+      </div>
+      <div class="progress-track xp-track"><div id="xp-fill" class="progress-fill"></div></div>
+      <div id="badges" class="badges"></div>
+    </div>
+
+    <div class="card stats-card">
+      <h2 class="card-title">Tes records</h2>
+      <div id="stats-content" class="stats-grid"></div>
+      <button id="btn-reset-stats" class="link-btn">Effacer ma progression</button>
+    </div>
+
+    <a class="other-game" href="factoria/index.html">
+      <span class="other-ico">🧮</span>
+      <span>
+        <strong>Factoria</strong>
+        <small>Développement et factorisation · 4<sup>e</sup></small>
+      </span>
+    </a>
+
+    <p class="footnote">Astuce : la calculatrice est autorisée, on travaille les formules ! On utilise π ≈ 3,14.</p>
+  </section>
+
+  <!-- ============ JEU ============ -->
+  <section id="screen-game" class="screen" hidden>
+    <div class="topbar">
+      <button id="btn-quit" class="icon-btn" title="Retour à l'accueil" aria-label="Retour à l'accueil">✕</button>
+      <div class="progress">
+        <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+        <span id="progress-label" class="progress-label">1 / 10</span>
+      </div>
+      <div class="score-box">
+        <span id="score-value">0</span> pts
+        <span id="streak-badge" class="streak" hidden>🔥 <span id="streak-value">0</span></span>
+      </div>
+      <button id="btn-sound" class="icon-btn" title="Activer / couper le son" aria-label="Activer ou couper le son">🔊</button>
+    </div>
+
+    <div class="goalbar">
+      <span id="goal-medal" class="goal-medal">🎯</span>
+      <div class="goal-track">
+        <div id="goal-fill" class="goal-fill"></div>
+        <i class="goal-mark" style="left:54.5%"></i>
+        <i class="goal-mark" style="left:77.3%"></i>
+      </div>
+      <span id="goal-label" class="goal-label">0 / 110 pts</span>
+    </div>
+
+    <div class="card question-card">
+      <div class="question-head">
+        <span id="q-tag" class="tag">Sphère</span>
+        <button id="btn-memo-game" class="link-btn">📘 Formules</button>
+      </div>
+
+      <div class="figure-wrap"><div id="figure" class="figure"></div></div>
+
+      <p id="q-text" class="question-text"></p>
+
+      <form id="answer-form" class="answer-zone" autocomplete="off">
+        <div id="input-zone" class="input-zone">
+          <label class="visually-hidden" for="answer-input">Ta réponse</label>
+          <input id="answer-input" type="text" inputmode="decimal" placeholder="Ta réponse…" aria-describedby="q-text">
+          <span id="answer-unit" class="unit">cm³</span>
+        </div>
+        <div id="qcm-zone" class="qcm-zone" hidden></div>
+        <div class="answer-actions">
+          <button type="button" id="btn-hint" class="btn btn-ghost">💡 Indice (−5 pts)</button>
+          <button type="submit" id="btn-validate" class="btn btn-primary">Valider</button>
+        </div>
+      </form>
+
+      <div id="hint-box" class="hint-box" hidden></div>
+    </div>
+
+    <div id="feedback" class="feedback" aria-live="polite" hidden>
+      <div class="feedback-head"><span id="fb-icon"></span><span id="fb-title"></span></div>
+      <div id="fb-detail" class="feedback-detail"></div>
+      <button id="btn-next" class="btn btn-primary btn-big">Question suivante →</button>
+    </div>
+  </section>
+
+  <!-- ============ RÉSULTATS ============ -->
+  <section id="screen-end" class="screen" hidden>
+    <div class="card end-card">
+      <div id="end-stars" class="end-stars"></div>
+      <h2 id="end-title" class="end-title"></h2>
+      <p id="end-sub" class="end-sub"></p>
+      <div class="end-numbers">
+        <div><strong id="end-score">0</strong><span>points</span></div>
+        <div><strong id="end-good">0/10</strong><span>bonnes réponses</span></div>
+        <div><strong id="end-best">🔥 0</strong><span>meilleure série</span></div>
+      </div>
+
+      <div class="end-goal">
+        <div class="progress-track"><div id="end-goal-fill" class="goal-fill"></div></div>
+        <p id="end-goal-text" class="end-goal-text"></p>
+      </div>
+
+      <div class="end-rank">
+        <p id="end-xp" class="end-xp"></p>
+        <div class="progress-track xp-track"><div id="end-xp-fill" class="progress-fill"></div></div>
+        <p id="end-rank-text" class="rank-next"></p>
+      </div>
+
+      <div id="end-badges" class="end-badges"></div>
+      <div class="home-actions">
+        <button id="btn-replay" class="btn btn-primary btn-big">🔁 Rejouer</button>
+        <button id="btn-home" class="btn btn-ghost">🏠 Accueil</button>
+      </div>
+      <div id="end-review" class="end-review"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ AIDE-MÉMOIRE ============ -->
+<dialog id="memo-dialog" class="memo">
+  <div class="memo-inner">
+    <h2>📘 Aide-mémoire des volumes</h2>
+
+    <div class="memo-item">
+      <h3>Sphère (boule) de rayon r</h3>
+      <p class="formula">V = <sup>4</sup>⁄<sub>3</sub> × π × r × r × r</p>
+      <p class="memo-note">Si on te donne le diamètre d : r = d ÷ 2.</p>
+    </div>
+
+    <div class="memo-item">
+      <h3>Cylindre de rayon r et de hauteur h</h3>
+      <p class="formula">V = π × r² × h</p>
+      <p class="memo-note">C'est l'aire du disque de base (π × r²) multipliée par la hauteur.</p>
+    </div>
+
+    <div class="memo-item">
+      <h3>Pyramide de base d'aire B et de hauteur h</h3>
+      <p class="formula">V = (B × h) ÷ 3</p>
+      <p class="memo-note">Aire de la base B selon sa forme :<br>
+        carré de côté a → B = a × a<br>
+        rectangle → B = L × l<br>
+        triangle de base b et de hauteur h' → B = (b × h') ÷ 2</p>
+    </div>
+
+    <div class="memo-item">
+      <h3>Cône de révolution de rayon r et de hauteur h</h3>
+      <p class="formula">V = (π × r² × h) ÷ 3</p>
+      <p class="memo-note">C'est le tiers du cylindre qui a la même base et la même hauteur.</p>
+    </div>
+
+    <div class="memo-item memo-units">
+      <h3>Unités à connaître</h3>
+      <p>1 dm³ = 1 000 cm³ &nbsp;·&nbsp; 1 m³ = 1 000 dm³</p>
+      <p>1 L = 1 dm³ &nbsp;·&nbsp; 1 mL = 1 cm³ &nbsp;·&nbsp; 1 m³ = 1 000 L</p>
+      <p class="memo-note">Attention : toutes les longueurs doivent être dans la <strong>même unité</strong> avant de calculer !</p>
+    </div>
+
+    <button id="btn-close-memo" class="btn btn-primary btn-big">J'ai compris</button>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
