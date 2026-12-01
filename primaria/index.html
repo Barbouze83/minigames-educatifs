@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Primaria — les défis du CM1</title>
+<meta name="description" content="Mini-jeux pour réviser le CM1 : futur, mots invariables, problèmes et tables de multiplication.">
+<meta name="theme-color" content="#171a3a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎒</text></svg>">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="primaria.css">
+</head>
+<body>
+
+<div class="stars-bg" aria-hidden="true"></div>
+
+<main id="app">
+
+  <!-- ============ ACCUEIL ============ -->
+  <section id="screen-home" class="screen">
+    <header class="hero">
+      <p class="hero-kicker">Français &amp; maths · CM1</p>
+      <h1 class="hero-title">Primar<span>ia</span></h1>
+      <p class="hero-sub">Quatre ateliers pour réviser, et un mode évaluation pour faire le point.</p>
+    </header>
+
+    <div class="card">
+      <h2 class="card-title">1. Choisis ton atelier</h2>
+      <div class="choice-grid" id="atelier-choice" role="radiogroup" aria-label="Choix de l'atelier">
+        <button class="choice" role="radio" data-atelier="futur" aria-checked="false">
+          <span class="choice-ico">🔮</span><span class="choice-name">Le futur</span>
+          <span class="choice-formula">je chanterai, nous irons…</span>
+        </button>
+        <button class="choice" role="radio" data-atelier="invariables" aria-checked="false">
+          <span class="choice-ico">✍️</span><span class="choice-name">Mots invariables</span>
+          <span class="choice-formula">toujours, beaucoup, parmi…</span>
+        </button>
+        <button class="choice" role="radio" data-atelier="problemes" aria-checked="false">
+          <span class="choice-ico">🧩</span><span class="choice-name">Problèmes</span>
+          <span class="choice-formula">multiplier puis soustraire</span>
+        </button>
+        <button class="choice" role="radio" data-atelier="tables" aria-checked="false">
+          <span class="choice-ico">✖️</span><span class="choice-name">Tables</span>
+          <span class="choice-formula">de 2 à 10 (et plus)</span>
+        </button>
+        <button class="choice choice-mix is-selected" role="radio" data-atelier="mix" aria-checked="true">
+          <span class="choice-ico">🎲</span><span class="choice-name">Mélange</span>
+          <span class="choice-formula">un peu des quatre&nbsp;!</span>
+        </button>
+      </div>
+
+      <div id="table-card" class="table-pick" hidden>
+        <h3 class="card-title">Quelle table&nbsp;?</h3>
+        <div class="table-row" id="table-choice" role="radiogroup" aria-label="Choix de la table">
+          <button class="tbtn is-selected" role="radio" data-table="0" aria-checked="true">Toutes</button>
+          <button class="tbtn" role="radio" data-table="2" aria-checked="false">2</button>
+          <button class="tbtn" role="radio" data-table="3" aria-checked="false">3</button>
+          <button class="tbtn" role="radio" data-table="4" aria-checked="false">4</button>
+          <button class="tbtn" role="radio" data-table="5" aria-checked="false">5</button>
+          <button class="tbtn" role="radio" data-table="6" aria-checked="false">6</button>
+          <button class="tbtn" role="radio" data-table="7" aria-checked="false">7</button>
+          <button class="tbtn" role="radio" data-table="8" aria-checked="false">8</button>
+          <button class="tbtn" role="radio" data-table="9" aria-checked="false">9</button>
+          <button class="tbtn" role="radio" data-table="10" aria-checked="false">10</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">2. Choisis ta difficulté</h2>
+      <div class="choice-row" id="level-choice" role="radiogroup" aria-label="Choix de la difficulté">
+        <button class="pill is-selected" role="radio" data-level="1" aria-checked="true">
+          <strong>Découverte</strong><small>verbes faciles, petits nombres</small>
+        </button>
+        <button class="pill" role="radio" data-level="2" aria-checked="false">
+          <strong>Entraînement</strong><small>le programme de CM1</small>
+        </button>
+        <button class="pill" role="radio" data-level="3" aria-checked="false">
+          <strong>Champion</strong><small>verbes difficiles, deux étapes</small>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">3. Entraînement ou évaluation&nbsp;?</h2>
+      <div class="choice-row mode-row" id="mode-choice" role="radiogroup" aria-label="Choix du mode">
+        <button class="pill is-selected" role="radio" data-mode="train" aria-checked="true">
+          <strong>🎯 Entraînement</strong><small>10 questions, indices et corrections</small>
+        </button>
+        <button class="pill" role="radio" data-mode="eval" aria-checked="false">
+          <strong>🎓 Évaluation</strong><small>15 questions, sans indice, note sur 20</small>
+        </button>
+      </div>
+      <p class="goal-info">🎯 Objectif de la partie : <strong id="goal-bronze">60 pts</strong> 🥉 · <strong id="goal-argent">85 pts</strong> 🥈 · <strong id="goal-or">110 pts</strong> 🥇</p>
+    </div>
+
+    <div class="home-actions">
+      <button id="btn-play" class="btn btn-primary btn-big">▶ Jouer (10 questions)</button>
+      <button id="btn-memo-home" class="btn btn-ghost">📘 Aide-mémoire</button>
+    </div>
+
+    <div class="card rank-card">
+      <h2 class="card-title">Ta progression</h2>
+      <div class="rank-head">
+        <span id="rank-ico" class="rank-ico">🌱</span>
+        <div class="rank-info">
+          <strong id="rank-name">Débutant</strong>
+          <span id="rank-next" class="rank-next"></span>
+        </div>
+      </div>
+      <div class="progress-track xp-track"><div id="xp-fill" class="progress-fill"></div></div>
+      <div id="badges" class="badges"></div>
+    </div>
+
+    <div class="card stats-card">
+      <h2 class="card-title">Tes records</h2>
+      <div id="stats-content" class="stats-grid"></div>
+      <div id="last-eval" class="last-eval"></div>
+      <h3 class="card-title tables-title">Ta carte des tables</h3>
+      <div id="tables-map" class="tables-map"></div>
+      <button id="btn-reset-stats" class="link-btn">Effacer ma progression</button>
+    </div>
+
+    <a class="other-game" href="../index.html">
+      <span class="other-ico">🧊</span>
+      <span>
+        <strong>Volumia</strong>
+        <small>Le défi des volumes · 4<sup>e</sup></small>
+      </span>
+    </a>
+
+    <p class="footnote">La calculatrice reste dans le cartable&nbsp;! Pour les tables, on cherche la réponse de tête.</p>
+  </section>
+
+  <!-- ============ JEU ============ -->
+  <section id="screen-game" class="screen" hidden>
+    <div class="topbar">
+      <button id="btn-quit" class="icon-btn" title="Retour à l'accueil" aria-label="Retour à l'accueil">✕</button>
+      <div class="progress">
+        <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+        <span id="progress-label" class="progress-label">1 / 10</span>
+      </div>
+      <div class="score-box">
+        <span id="score-value">0</span> pts
+        <span id="streak-badge" class="streak" hidden>🔥 <span id="streak-value">0</span></span>
+      </div>
+      <button id="btn-sound" class="icon-btn" title="Activer / couper le son" aria-label="Activer ou couper le son">🔊</button>
+    </div>
+
+    <div class="goalbar">
+      <span id="goal-medal" class="goal-medal">🎯</span>
+      <div class="goal-track">
+        <div id="goal-fill" class="goal-fill"></div>
+        <i class="goal-mark" style="left:54.5%"></i>
+        <i class="goal-mark" style="left:77.3%"></i>
+      </div>
+      <span id="goal-label" class="goal-label">0 / 110 pts</span>
+    </div>
+
+    <div class="card question-card">
+      <div class="question-head">
+        <span id="q-tag" class="tag">Conjugaison</span>
+        <button id="btn-memo-game" class="link-btn">📘 Aide-mémoire</button>
+      </div>
+
+      <p id="q-label" class="q-label"></p>
+      <div id="board" class="board"></div>
+      <p id="q-text" class="question-text"></p>
+
+      <form id="answer-form" class="answer-zone" autocomplete="off">
+        <div id="qcm-zone" class="qcm-zone" hidden></div>
+        <div id="fill-zone" hidden>
+          <div class="input-zone">
+            <label class="visually-hidden" for="answer-input">Ta réponse</label>
+            <input id="answer-input" type="text" inputmode="text" autocomplete="off" autocorrect="off"
+                   autocapitalize="off" spellcheck="false" placeholder="ta réponse" aria-describedby="q-text">
+            <span id="answer-unit" class="unit"></span>
+            <button type="button" id="btn-speak" class="icon-btn" title="Écouter le mot" aria-label="Écouter le mot" hidden>🔊</button>
+          </div>
+        </div>
+        <div class="answer-actions">
+          <button type="button" id="btn-hint" class="btn btn-ghost">💡 Indice (−5 pts)</button>
+          <button type="submit" id="btn-validate" class="btn btn-primary">Valider</button>
+        </div>
+      </form>
+
+      <div id="hint-box" class="hint-box" hidden></div>
+    </div>
+
+    <div id="feedback" class="feedback" aria-live="polite" hidden>
+      <div class="feedback-head"><span id="fb-icon"></span><span id="fb-title"></span></div>
+      <div id="fb-detail" class="feedback-detail"></div>
+      <button id="btn-next" class="btn btn-primary btn-big">Question suivante →</button>
+    </div>
+  </section>
+
+  <!-- ============ RÉSULTATS ============ -->
+  <section id="screen-end" class="screen" hidden>
+    <div class="card end-card">
+      <div id="end-stars" class="end-stars"></div>
+      <h2 id="end-title" class="end-title"></h2>
+      <p id="end-sub" class="end-sub"></p>
+
+      <div id="end-note" class="end-note" hidden></div>
+
+      <div class="end-numbers">
+        <div><strong id="end-score">0</strong><span>points</span></div>
+        <div><strong id="end-good">0/10</strong><span>bonnes réponses</span></div>
+        <div><strong id="end-best">🔥 0</strong><span>meilleure série</span></div>
+      </div>
+
+      <div id="end-matieres" class="end-matieres"></div>
+
+      <div class="end-goal">
+        <div class="progress-track"><div id="end-goal-fill" class="goal-fill"></div></div>
+        <p id="end-goal-text" class="end-goal-text"></p>
+      </div>
+
+      <div class="end-rank">
+        <p id="end-xp" class="end-xp"></p>
+        <div class="progress-track xp-track"><div id="end-xp-fill" class="progress-fill"></div></div>
+        <p id="end-rank-text" class="rank-next"></p>
+      </div>
+
+      <div id="end-badges" class="end-badges"></div>
+      <div class="home-actions">
+        <button id="btn-replay" class="btn btn-primary btn-big">🔁 Rejouer</button>
+        <button id="btn-home" class="btn btn-ghost">🏠 Accueil</button>
+      </div>
+      <div id="end-review" class="end-review"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ AIDE-MÉMOIRE ============ -->
+<dialog id="memo-dialog" class="memo">
+  <div class="memo-inner">
+    <h2>📘 Aide-mémoire du CM1</h2>
+
+    <div class="memo-item">
+      <h3>🔮 Le futur simple</h3>
+      <p class="memo-note">Pour les verbes en <strong>-er</strong> et <strong>-ir</strong> (1<sup>er</sup> et 2<sup>e</sup> groupe), on garde <strong>l'infinitif en entier</strong> et on ajoute la terminaison.</p>
+      <p class="formula">-ai · -as · -a · -ons · -ez · -ont</p>
+      <p class="memo-note">je chanter<strong>ai</strong> · tu chanter<strong>as</strong> · il chanter<strong>a</strong><br>
+        nous chanter<strong>ons</strong> · vous chanter<strong>ez</strong> · ils chanter<strong>ont</strong></p>
+      <p class="memo-note">Le piège : <strong>nous</strong> → <strong>-ons</strong>, <strong>ils</strong> → <strong>-ont</strong>. Et « -ais » n'est jamais du futur !</p>
+    </div>
+
+    <div class="memo-item">
+      <h3>🔮 Les radicaux à connaître par cœur</h3>
+      <div id="memo-radicaux" class="memo-radicaux"></div>
+    </div>
+
+    <div class="memo-item">
+      <h3>✍️ Les mots invariables</h3>
+      <p class="memo-note">Ils ne changent <strong>jamais</strong> : ni « s » du pluriel, ni « e » du féminin. Il faut les photographier dans sa tête.</p>
+      <div id="memo-mots" class="memo-mots"></div>
+    </div>
+
+    <div class="memo-item">
+      <h3>🧩 Résoudre un problème</h3>
+      <p class="memo-note">1. Je lis l'énoncé <strong>deux fois</strong> et je repère la question.<br>
+        2. Je repère les nombres et ce qu'ils représentent.<br>
+        3. « 5 paquets de 8 » → <strong>multiplication</strong> (8 répété 5 fois).<br>
+        4. « il en donne », « il en reste », « combien de plus » → <strong>soustraction</strong>.<br>
+        5. Je calcule étape par étape, puis j'écris une phrase réponse.</p>
+      <p class="memo-note">Ordre à respecter : on fait d'abord la multiplication, ensuite la soustraction.</p>
+    </div>
+
+    <div class="memo-item">
+      <h3>✖️ La table de Pythagore</h3>
+      <div id="memo-pythagore"></div>
+      <p class="memo-note">Astuces : ×10 → on ajoute un zéro · ×5 → le résultat finit par 0 ou 5 · ×4 → on double deux fois · ×9 → les deux chiffres du résultat additionnés font 9.</p>
+    </div>
+
+    <button id="btn-close-memo" class="btn btn-primary btn-big">J'ai compris</button>
+  </div>
+</dialog>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

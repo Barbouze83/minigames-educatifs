@@ -1,0 +1,251 @@
+/* ---------- Primaria : styles propres aux ateliers CM1 ---------- */
+
+/* Consigne au-dessus de l'énoncé */
+.q-label {
+  margin: 0 0 6px;
+  font-size: .78rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Mot, phrase, énoncé et calcul affichés dans le cadre */
+.word {
+  display: block;
+  font-size: clamp(1.7rem, 7.5vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: .01em;
+}
+
+.word-sub {
+  display: block;
+  margin-top: 6px;
+  font-size: .9rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.phrase {
+  display: block;
+  font-size: clamp(1.1rem, 4.6vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.enonce {
+  display: block;
+  font-size: clamp(1rem, 4vw, 1.14rem);
+  font-weight: 600;
+  line-height: 1.65;
+  text-align: left;
+}
+
+.enonce b { color: #ffd86b; }
+
+.calc {
+  display: block;
+  font-size: clamp(1.9rem, 9vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+
+/* Lettres mélangées (anagrammes) */
+.lettres { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; }
+
+.lettre {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.5rem;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .1);
+  border: 1px solid var(--border);
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* Mot éclair : compte à rebours puis case masquée */
+.flash-timer {
+  display: block;
+  margin-top: 10px;
+  font-size: .85rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.flash-hidden {
+  display: inline-flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.flash-hidden i {
+  display: block;
+  width: 1.1rem;
+  height: 3px;
+  border-radius: 2px;
+  background: #ffd86b;
+  opacity: .55;
+}
+
+/* Choix de la table */
+.table-pick { margin-top: 14px; }
+.table-pick .card-title { margin-bottom: 8px; }
+
+.table-row { display: flex; flex-wrap: wrap; gap: 7px; }
+
+.tbtn {
+  flex: 1 0 auto;
+  min-width: 42px;
+  padding: 9px 10px;
+  border-radius: 11px;
+  border: 2px solid var(--border);
+  background: rgba(255, 255, 255, .05);
+  color: var(--text);
+  font-family: inherit;
+  font-size: .98rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tbtn:hover { border-color: rgba(255, 255, 255, .4); }
+.tbtn.is-selected { border-color: var(--accent-2); background: rgba(0, 210, 211, .16); }
+
+/* Carte des tables (tableau de bord) */
+.tables-title { margin-top: 16px; }
+
+.tables-map {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(54px, 1fr));
+  gap: 7px;
+}
+
+.tmap {
+  border-radius: 11px;
+  padding: 8px 4px;
+  text-align: center;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, .05);
+}
+
+.tmap b { display: block; font-size: 1.05rem; }
+.tmap small { font-size: .68rem; color: var(--muted); }
+.tmap.ok { background: rgba(46, 213, 115, .18); border-color: rgba(46, 213, 115, .5); }
+.tmap.moyen { background: rgba(255, 165, 2, .16); border-color: rgba(255, 165, 2, .5); }
+.tmap.faible { background: rgba(255, 107, 129, .16); border-color: rgba(255, 107, 129, .5); }
+
+/* Dernière évaluation */
+.last-eval {
+  margin: 10px 0 4px;
+  font-size: .88rem;
+  color: var(--muted);
+}
+
+.last-eval strong { color: #ffd86b; }
+
+/* Bulletin de fin d'évaluation */
+.end-note {
+  margin: 4px 0 16px;
+  padding: 14px;
+  border-radius: 16px;
+  background: linear-gradient(140deg, rgba(255, 216, 107, .18), rgba(108, 92, 231, .14));
+  border: 1px solid rgba(255, 216, 107, .45);
+}
+
+.end-note .note {
+  display: block;
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.end-note .note small { font-size: 1.1rem; color: var(--muted); font-weight: 700; }
+.end-note .note-txt { margin: 4px 0 0; font-size: .9rem; color: var(--muted); }
+
+.end-matieres { display: grid; gap: 7px; margin-bottom: 14px; text-align: left; }
+
+.mat-line {
+  display: grid;
+  grid-template-columns: 1.6rem 1fr auto;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid var(--border);
+  font-size: .9rem;
+}
+
+.mat-bar {
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, .3);
+  overflow: hidden;
+}
+
+.mat-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+.mat-line b { font-weight: 800; white-space: nowrap; }
+
+/* Aide-mémoire : radicaux, mots, table de Pythagore */
+.memo-radicaux {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 6px;
+  font-size: .86rem;
+}
+
+.memo-radicaux span {
+  background: rgba(255, 255, 255, .05);
+  border-radius: 9px;
+  padding: 5px 8px;
+}
+
+.memo-radicaux b { color: #ffd86b; }
+
+.memo-mots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: .84rem;
+}
+
+.memo-mots span {
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 3px 9px;
+}
+
+.pytha {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .78rem;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.pytha th, .pytha td {
+  border: 1px solid var(--border);
+  padding: 3px 1px;
+}
+
+.pytha th { background: rgba(108, 92, 231, .3); font-weight: 800; }
+.pytha td { background: rgba(255, 255, 255, .03); }
+.pytha .diag { background: rgba(0, 210, 211, .18); font-weight: 800; }
+
+/* Le champ texte des mots doit rester lisible sur mobile */
+#answer-input { font-size: 1.25rem; }
+
+@media (min-width: 560px) {
+  .mode-row { grid-template-columns: repeat(2, 1fr); }
+}
