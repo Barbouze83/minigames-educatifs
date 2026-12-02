@@ -113,6 +113,8 @@ function toast(message) {
    Statistiques sauvegardées
    --------------------------------------------------------- */
 const STATS_KEY = 'primaria:stats';
+const SESSIONS_KEY = 'primaria:sessions';
+const SESSIONS_MAX = 200;
 
 function loadStats() {
   try {
@@ -121,6 +123,21 @@ function loadStats() {
 }
 function saveStats(s) {
   try { localStorage.setItem(STATS_KEY, JSON.stringify(s)); } catch (e) { /* stockage indisponible */ }
+}
+
+/** Journal des sessions : une ligne par partie terminée, la plus récente en tête. */
+function loadSessions() {
+  try {
+    const list = JSON.parse(localStorage.getItem(SESSIONS_KEY));
+    return Array.isArray(list) ? list : [];
+  } catch (e) { return []; }
+}
+
+function saveSession(entry) {
+  const list = loadSessions();
+  list.unshift(entry);
+  list.length = Math.min(list.length, SESSIONS_MAX);
+  try { localStorage.setItem(SESSIONS_KEY, JSON.stringify(list)); } catch (e) { /* stockage indisponible */ }
 }
 
 /** Enregistre la partie et renvoie les badges tout juste débloqués. */
@@ -224,8 +241,10 @@ const game = {
   good: 0,
   streak: 0,
   bestStreak: 0,
+  almost: 0,
   hintUsed: false,
   hintsUsed: 0,
+  startedAt: 0,
   answered: false,
   qcmChoice: null,
   mistakes: [],
@@ -252,9 +271,11 @@ function startGame() {
   game.index = 0;
   game.score = 0;
   game.good = 0;
+  game.almost = 0;
   game.streak = 0;
   game.bestStreak = 0;
   game.hintsUsed = 0;
+  game.startedAt = Date.now();
   game.medalId = null;
   game.mistakes = [];
   game.parMatiere = {};
@@ -412,6 +433,7 @@ function submitAnswer() {
     game.bestStreak = Math.max(game.bestStreak, game.streak);
     earned = 10 + (game.streak >= 3 ? 3 : 0) - (game.hintUsed ? 5 : 0);
   } else if (verdict === 'almost') {
+    game.almost++;
     game.streak = 0;
     earned = 4;
   } else {
@@ -495,6 +517,7 @@ function nextQuestion() {
 
 function endGame() {
   clearTimeout(game.flashTimer);
+  const duree = Date.now() - game.startedAt;
   if (game.good === game.total) {
     game.score += 15;
     toast('Bonus sans-faute : +15 pts ! 💯');
@@ -573,6 +596,24 @@ function endGame() {
     atelier: game.atelier,
     hintsUsed: game.hintsUsed,
     tables: game.tables
+  });
+
+  saveSession({
+    t: Date.now(),
+    duree,
+    mode: game.mode,
+    atelier: game.atelier,
+    table: game.atelier === 'tables' ? game.table : 0,
+    level: game.level,
+    total: game.total,
+    good: game.good,
+    almost: game.almost,
+    score: game.score,
+    note,
+    bestStreak: game.bestStreak,
+    hintsUsed: game.hintsUsed,
+    medal: medal ? medal.id : null,
+    mat: game.parMatiere
   });
 
   const xp = loadStats().xp || 0;

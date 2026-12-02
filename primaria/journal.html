@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Primaria — journal des sessions</title>
+<meta name="description" content="Historique des entraînements et des évaluations de Primaria : niveau, questions, réussites, erreurs et temps passé.">
+<meta name="theme-color" content="#171a3a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="primaria.css">
+</head>
+<body>
+
+<div class="stars-bg" aria-hidden="true"></div>
+
+<main id="app">
+
+  <header class="hero">
+    <p class="hero-kicker">Primaria · CM1</p>
+    <h1 class="hero-title">Jour<span>nal</span></h1>
+    <p class="hero-sub">Chaque entraînement et chaque évaluation, avec le temps passé.</p>
+  </header>
+
+  <div class="card">
+    <h2 class="card-title">Le bilan de toutes les sessions</h2>
+    <div id="resume" class="stats-grid"></div>
+    <p id="resume-note" class="journal-note"></p>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Filtrer</h2>
+    <div class="choice-row mode-row" id="filtre-mode" role="radiogroup" aria-label="Filtrer par mode">
+      <button class="pill is-selected" role="radio" data-mode="tout" aria-checked="true"><strong>Tout</strong></button>
+      <button class="pill" role="radio" data-mode="train" aria-checked="false"><strong>🎯 Entraînement</strong></button>
+      <button class="pill" role="radio" data-mode="eval" aria-checked="false"><strong>🎓 Évaluation</strong></button>
+    </div>
+    <div class="journal-filtres">
+      <label>
+        <span>Atelier</span>
+        <select id="filtre-atelier">
+          <option value="tout">Tous les ateliers</option>
+          <option value="futur">🔮 Le futur</option>
+          <option value="invariables">✍️ Mots invariables</option>
+          <option value="problemes">🧩 Problèmes</option>
+          <option value="tables">✖️ Tables</option>
+          <option value="mix">🎲 Mélange</option>
+        </select>
+      </label>
+      <label>
+        <span>Niveau</span>
+        <select id="filtre-niveau">
+          <option value="tout">Tous les niveaux</option>
+          <option value="1">Découverte</option>
+          <option value="2">Entraînement</option>
+          <option value="3">Champion</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Les sessions, de la plus récente à la plus ancienne</h2>
+    <div id="liste" class="journal-liste"></div>
+  </div>
+
+  <div class="home-actions">
+    <a class="btn btn-primary btn-big btn-link" href="index.html">← Retour au jeu</a>
+    <button id="btn-export" class="btn btn-ghost">⬇️ Exporter en CSV</button>
+  </div>
+
+  <p class="footnote">
+    Le journal est enregistré dans ce navigateur, sur cet appareil : il ne touche pas aux points, aux badges ni aux records.<br>
+    <button id="btn-vider" class="link-btn">Effacer uniquement le journal</button>
+  </p>
+
+</main>
+
+<script src="engine.js"></script>
+<script src="journal.js"></script>
+</body>
+</html>

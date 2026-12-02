@@ -243,6 +243,166 @@
 .pytha td { background: rgba(255, 255, 255, .03); }
 .pytha .diag { background: rgba(0, 210, 211, .18); font-weight: 800; }
 
+/* Un lien qui doit ressembler à un bouton */
+a.btn-link {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* ---------- Journal des sessions ---------- */
+.journal-note {
+  margin: 10px 0 0;
+  font-size: .82rem;
+  color: var(--muted);
+}
+
+.journal-filtres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.journal-filtres label { display: block; }
+
+.journal-filtres span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: .75rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.journal-filtres select {
+  width: 100%;
+  padding: 10px 11px;
+  border-radius: 11px;
+  border: 2px solid var(--border);
+  background: var(--card-solid);
+  color: var(--text);
+  font-family: inherit;
+  font-size: .95rem;
+  font-weight: 600;
+}
+
+.journal-liste { display: grid; gap: 10px; }
+
+.jday {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin: 8px 0 0;
+  font-size: .95rem;
+}
+
+.jday::first-letter { text-transform: uppercase; }
+
+.jday:first-child { margin-top: 0; }
+.jday small { font-size: .76rem; color: var(--muted); text-transform: none; }
+
+.jrow {
+  padding: 12px 13px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, .05);
+}
+
+.jrow.is-eval {
+  border-color: rgba(255, 216, 107, .45);
+  background: linear-gradient(140deg, rgba(255, 216, 107, .1), rgba(255, 255, 255, .04));
+}
+
+.jhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: .76rem;
+}
+
+.jmode { font-weight: 800; color: var(--accent-2); }
+.jrow.is-eval .jmode { color: #ffd86b; }
+.jdate { color: var(--muted); }
+
+.jbody {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0 9px;
+}
+
+.jmain strong { display: block; font-size: 1.02rem; }
+.jsub { font-size: .8rem; color: var(--muted); }
+
+.jtag {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .08);
+  font-size: .72rem;
+  font-weight: 700;
+}
+
+.jtag-almost { background: rgba(255, 165, 2, .22); color: #ffd0a0; }
+
+.jnote {
+  flex: 0 0 auto;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #ffd86b;
+}
+
+.jnote small { font-size: .78rem; color: var(--muted); font-weight: 700; }
+.jnote-pts { font-size: 1.25rem; color: var(--text); }
+
+.jstats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: .82rem;
+  color: var(--muted);
+}
+
+.jstats b { color: var(--text); font-size: .95rem; }
+.jstats .ok b { color: var(--good); }
+.jstats .ko b { color: var(--bad); }
+
+.jbar {
+  height: 7px;
+  margin-top: 9px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, .3);
+  overflow: hidden;
+}
+
+.jbar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+.journal-mat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+  font-size: .78rem;
+}
+
+.journal-mat span {
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid var(--border);
+}
+
 /* Le champ texte des mots doit rester lisible sur mobile */
 #answer-input { font-size: 1.25rem; }
 
